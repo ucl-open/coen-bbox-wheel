@@ -40,7 +40,7 @@ ignore-words-list = 'nd'
 required-version = '>=0.8.4'
 
 [tool.uv.sources]
-open-rigs = {git = "https://github.com/Coen-Lab/lib-open-rigs", rev = "e81475a254b8daf0dda4f7b0fafcf59350fabce2"}
+open-rigs = {git = "https://github.com/Coen-Lab/lib-open-rigs", rev = "982069ab069415df75177805c505c10737ece957"}
 
 [dependency-groups]
 dev = [
