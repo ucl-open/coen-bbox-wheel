@@ -129,6 +129,6 @@ On a deployed clone, with no Bonsai window and no hardware: lib-open-rigs' `chec
 
 `uv run pytest -q` holds `src\main.bonsai` to the lab's rules (open-rigs' `workflow_lint`: the pieces and their order, Ready, the experiment logs, every file written in `ExpectedFiles`, the commands, the tracked layout). app-rig-setup's `update-workflows.ps1` runs it after `check-workflow.ps1`.
 
-## OpenRigs packages
+## Lab packages
 
-Every package in `local_packages\` comes from [lib-open-rigs](https://github.com/Coen-Lab/lib-open-rigs), which holds one version of each for all the lab's workflows: the lab's own (`OpenRigs.Control`, `OpenRigs.LiveView`) and patched builds of open-rigs' `OpenRigs.*` packages, until upstream releases the fixes (its `patches\README.md` has base commits, patches and hashes). app-rig-setup's `workflows\update-workflows.ps1` replaces the copies here when a package there changes, pins open-rigs (Python, `pyproject.toml` and `uv.lock`) to the same commit, runs `scripts\check-workflow.ps1`, and commits and pushes only if the check passes. Do not change a package here by hand: change it there.
+Every lab Bonsai package this workflow uses (`.bonsai\Bonsai.config` lists them) comes from [lib-open-rigs](https://github.com/Coen-Lab/lib-open-rigs), which holds one version of each for all the lab's workflows. app-rig-setup's `workflows\update-workflows.ps1` moves them here when a package there changes, moves the Python pin (`pyproject.toml` and `uv.lock`) to match, runs `scripts\check-workflow.ps1`, and commits and pushes only if the check passes. Do not change a package here by hand: change it there.
