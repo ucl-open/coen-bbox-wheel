@@ -32,7 +32,7 @@ def regenerate(model_type: type, schema_file: Path) -> None:
 
 
 def main():
-    """Regenerate the task's JSON schema and Bonsai.Sgen C# classes from its pydantic model (the rig's are lib-open-rigs' OpenRigs.Devices.Rigs)."""
+    """Regenerate the task's JSON schema and Bonsai.Sgen C# classes from its pydantic model (the rig's are lib-coen-rigs' CoenRigs.Rigs)."""
     SCHEMA_ROOT.mkdir(parents=True, exist_ok=True)
     EXTENSIONS_ROOT.mkdir(parents=True, exist_ok=True)
     regenerate(ucl_open_coen_bbox_wheel.task.UclOpenCoenBboxWheelTaskLogic, SCHEMA_ROOT / "ucl_open_coen_bbox_wheel_task.json")

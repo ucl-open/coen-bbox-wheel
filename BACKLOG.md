@@ -1,6 +1,6 @@
 # Backlog
 
-What is still to do, then what has been decided and why. Closed work, audit rounds and lib-open-rigs' own changes are in `git log` (and lib-open-rigs').
+What is still to do, then what has been decided and why. Closed work, audit rounds and lib-coen-rigs' own changes are in `git log` (and lib-coen-rigs').
 
 ## Open
 
@@ -12,7 +12,7 @@ What is still to do, then what has been decided and why. Closed work, audit roun
   - A controller `stop` leaves a modal Runtime Error in the editor (headless exits): decide whether `stop` should end the run some quieter way.
   - Whether the heartbeat advertises the live view in ready mode, before Go.
 - Raise upstream (open-rigs/open-rigs), each with `*Comment/research by Claude, read/edited by Pip.*` and a short fix diff: CameraTriggerController counts the register-dump reply as a trigger (comment on #4); RunningWheel takes a Difference in Displacement mode; the template's generated files look changed under `core.autocrlf`; the template's `deploy.ps1` ignores failures; its `pyproject.toml` declares a console script with no module; its `Extensions.csproj` compiles C# Bonsai cannot (no `LangVersion` 5). Posted: #5, #6, #7, #8.
-- Later: released OpenRigs packages once open-rigs ships the camera fixes and config operators (lib-open-rigs `patches/README.md`); `copier update` from `gh:open-rigs/open-rigs` once roadmap#38 lands.
+- Later: released OpenRigs packages once open-rigs ships the camera fixes and config operators (lib-coen-rigs `patches/README.md`); `copier update` from `gh:open-rigs/open-rigs` once roadmap#38 lands.
 
 ## Decided
 
@@ -20,7 +20,7 @@ What is still to do, then what has been decided and why. Closed work, audit roun
 - The records are lib's `ExperimentRecords`, as the dome tasks', with the same files, columns and `ExpectedFiles` as the hand-built `Logging` group (writers compared with lib's includes expanded, and a test). The manifest has no run input, as the domes': `completed` comes from `TaskLogic`'s Finished and `run.items` is null.
 - The run length is a task file, `config\task-bbox.yml`, as the domes keep their task settings: `taskParameters.runLengthMinutes`, read through lib's `LaunchSettings` (`TaskPath`) at Go and logged as `Settings_Task`. It is no longer a controller parameter or a `Settings_Experiment` entry; the workflow has no `ExperimentIds` of its own.
 - The run is the `TaskLogic` group, as the dome tasks name theirs.
-- Licensed BSD 3-Clause, as lib-open-rigs.
+- Licensed BSD 3-Clause, as lib-coen-rigs.
 - The camera records Mono8 through `LogVideoFfmpeg`.
 - The rig's local `rig.yml` is the master; app-rig-setup copies it one way up to the share.
 

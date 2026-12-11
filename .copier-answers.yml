@@ -1,5 +1,5 @@
-_commit: 3788bfbb0946bd5a8e5ade321da9815cc1ff1c07
-_src_path: gh:open-rigs/open-rigs
+_commit: v1.0.0
+_src_path: gh:Coen-Lab/lib-coen-rigs
 author_email: pipcoen@gmail.com
 author_name: Pip Coen
 prefix: ucl-open

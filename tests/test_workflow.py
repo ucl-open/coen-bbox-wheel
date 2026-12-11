@@ -1,10 +1,10 @@
-"""src\\main.bonsai held to the lab's rules (open_rigs.rigs.workflow_lint, one copy in lib-open-rigs)."""
+"""src\\main.bonsai held to the lab's rules (coen_rigs.rigs.workflow_lint, one copy in lib-coen-rigs)."""
 
 import re
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
-from open_rigs.rigs import workflow_lint as lint
+from coen_rigs.rigs import workflow_lint as lint
 
 ROOT = Path(__file__).parents[1]
 WORKFLOW = lint.Workflow(ROOT)
@@ -18,12 +18,12 @@ def test_the_hardware_is_the_lab_s_pieces():
     assert lint.hardware_problems(WORKFLOW) == []
     assert [name for name, _ in lint.required_devices(WORKFLOW)] == ["BehaviorBoard-Main", "Camera-Overhead"]
     # The behaviour boxes' rig list, which the box's preflight runs too: no piece of its own; LabClockReady, the clock checked at Start, follows it.
-    assert TEXT.count(f'Path="{lint.DEVICES}BBoxHardware.bonsai"') == 1
+    assert TEXT.count(f'Path="{lint.BLOCKS}BBoxHardware.bonsai"') == 1
     assert {path for path, _ in lint.hardware(WORKFLOW)} - {lint.READ_LAB_RIG, lint.CAMERA_LIVE_CONTROLS, lint.LAB_CLOCK_READY} <= set(_rig_list())
 
 
 def _rig_list() -> list[str]:
-    nodes, _ = lint.nodes_and_edges(lint.child(lint.package_include(WORKFLOW, lint.DEVICES + "BBoxHardware.bonsai"), lint.W + "Workflow"))
+    nodes, _ = lint.nodes_and_edges(lint.child(lint.package_include(WORKFLOW, lint.BLOCKS + "BBoxHardware.bonsai"), lint.W + "Workflow"))
     return [n.get("Path") for n in nodes if n.get("Path")]
 
 
@@ -88,12 +88,12 @@ def test_every_config_root_is_the_lab_s():
     assert set(re.findall(r"<(?:\w+:)?ConfigRoot>([^<]*)</", TEXT)) == {r"C:\Coen-Lab-Local\RigConfigs"}
 
 
-def test_the_readme_lists_every_open_rigs_block():
+def test_the_readme_lists_every_coen_rigs_block():
     assert lint.readme_missing_blocks(WORKFLOW) == []
 
 
 def test_the_run_length_s_frames_are_at_the_camera_s_own_trigger_frequency():
-    # A camera on DO1 runs at trigger1Frequency: the frequency is the one OpenRigs.Devices CameraTrigger finds for
+    # A camera on DO1 runs at trigger1Frequency: the frequency is the one CoenRigs.Devices CameraTrigger finds for
     # Camera-Overhead from the board's wiring, as the camera piece does, never the board's trigger0Frequency.
     group = next(e for e in MAIN.iter(lint.W + "Expression") if e.findtext(lint.W + "Name") == "RunLengthToFrames")
     nodes, edges = lint.nodes_and_edges(group.find(lint.W + "Workflow"))
@@ -133,7 +133,7 @@ def test_the_task_file_is_read_at_go_into_task_config():
 
 
 def test_settings_task_is_the_task_file_as_json_after_the_experiment_folder_exists():
-    logs = [e for e in MAIN.iter(lint.W + "Expression") if e.get("Path") == "OpenRigs.Logging:LogDataSchema.bonsai" and e.findtext(lint.W + "Name") == "Settings_Task"]
+    logs = [e for e in MAIN.iter(lint.W + "Expression") if e.get("Path") == "CoenRigs.Logging:LogDataSchema.bonsai" and e.findtext(lint.W + "Name") == "Settings_Task"]
     assert len(logs) == 1
     assert "task:SerializeToJson" in TEXT and "Settings/Settings_Task_" in TEXT
     assert lint.output_ends_logs_problems(WORKFLOW.root) == []

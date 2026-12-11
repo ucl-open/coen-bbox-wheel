@@ -3,7 +3,7 @@ the workflow reads the copy (TaskPath) at Go and logs it as Settings_Task. The b
 
 from typing import Literal
 
-from open_rigs.core.task import Task
+from coen_rigs.core.task import Task
 from pydantic import Field
 from swc.aeon.schema import BaseSchema
 

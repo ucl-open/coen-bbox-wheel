@@ -46,15 +46,15 @@ $rigConfig = Join-Path $machineDirectory "rig.yml"
 if (Test-Path -Path $rigConfig) {
     Write-Output "Keeping the existing $rigConfig"
 } else {
-    # The lab's one template (lib-open-rigs open_rigs\rigs\rig-template.yml, from the open-rigs this repo pins):
+    # The lab's one template (lib-coen-rigs coen_rigs\rigs\rig-template.yml, from the coen-rigs this repo pins):
     # delete the devices a box lacks and fill in every CHANGE-ME.
-    Copy-Item (Resolve-Path ".\.venv\Lib\site-packages\open_rigs\rigs\rig-template.yml").Path $rigConfig
+    Copy-Item (Resolve-Path ".\.venv\Lib\site-packages\coen_rigs\rigs\rig-template.yml").Path $rigConfig
     Write-Output "Created $rigConfig from the lab's rig template; keep the box's devices and fill in this rig's values there."
 }
 
 Write-Output "Creating a Bonsai environment and installing packages..."
 # A missing script is a non-terminating error and leaves $LASTEXITCODE as it was, so check first.
-# Setup.ps1 runs lib-open-rigs' setup-bonsai.ps1, which also puts config\main.layout (the camera
+# Setup.ps1 runs lib-coen-rigs' setup-bonsai.ps1, which also puts config\main.layout (the camera
 # preview and the camera's exposure and gain) in the editor's per-machine .bonsai\Settings\src\main.layout,
 # keeping a different one beside it as main.saved.layout.
 if (-not (Test-Path -Path .\.bonsai\Setup.ps1)) { throw ".bonsai\Setup.ps1 was not found. The deploy is incomplete." }
