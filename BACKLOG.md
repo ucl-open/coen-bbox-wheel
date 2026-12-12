@@ -12,7 +12,6 @@ What is still to do, then what has been decided and why. Closed work, audit roun
   - A controller `stop` leaves a modal Runtime Error in the editor (headless exits): decide whether `stop` should end the run some quieter way.
   - Whether the heartbeat advertises the live view in ready mode, before Go.
 - Raise upstream (open-rigs/open-rigs), each with `*Comment/research by Claude, read/edited by Pip.*` and a short fix diff: CameraTriggerController counts the register-dump reply as a trigger (comment on #4); RunningWheel takes a Difference in Displacement mode; the template's generated files look changed under `core.autocrlf`; the template's `deploy.ps1` ignores failures; its `pyproject.toml` declares a console script with no module; its `Extensions.csproj` compiles C# Bonsai cannot (no `LangVersion` 5). Posted: #5, #6, #7, #8.
-- Later: released OpenRigs packages once open-rigs ships the camera fixes and config operators (lib-coen-rigs `patches/README.md`); `copier update` from `gh:open-rigs/open-rigs` once roadmap#38 lands.
 
 ## Decided
 
