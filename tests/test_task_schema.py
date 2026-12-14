@@ -15,7 +15,7 @@ from ucl_open_coen_bbox_wheel.task import UclOpenCoenBboxWheelTaskLogic
 ROOT = Path(__file__).parent.parent
 TASK = ROOT / "config" / "task-bbox.yml"
 SCHEMA = ROOT / "src" / "DataSchemas" / "ucl_open_coen_bbox_wheel_task.json"
-GENERATED = ROOT / "src" / "Extensions" / "UclOpenCoenBboxWheelTask.Generated.cs"
+GENERATED = ROOT / "src" / "TaskLogic" / "UclOpenCoenBboxWheelTask.Generated.cs"
 
 
 def task() -> dict:

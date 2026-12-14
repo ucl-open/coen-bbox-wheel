@@ -7,7 +7,7 @@ import pydantic
 import ucl_open_coen_bbox_wheel.task
 
 SCHEMA_ROOT = Path("./src/DataSchemas/")
-EXTENSIONS_ROOT = Path("./src/Extensions/")
+TASK_LOGIC_ROOT = Path("./src/TaskLogic/")
 
 
 def regenerate(model_type: type, schema_file: Path) -> None:
@@ -21,7 +21,7 @@ def regenerate(model_type: type, schema_file: Path) -> None:
             "bonsai.sgen",
             str(schema_file),
             "--output",
-            str(EXTENSIONS_ROOT),
+            str(TASK_LOGIC_ROOT),
             "--serializer",
             "json",
             "--serializer",
@@ -34,7 +34,7 @@ def regenerate(model_type: type, schema_file: Path) -> None:
 def main():
     """Regenerate the task's JSON schema and Bonsai.Sgen C# classes from its pydantic model (the rig's are lib-coen-rigs' CoenRigs.Rigs)."""
     SCHEMA_ROOT.mkdir(parents=True, exist_ok=True)
-    EXTENSIONS_ROOT.mkdir(parents=True, exist_ok=True)
+    TASK_LOGIC_ROOT.mkdir(parents=True, exist_ok=True)
     regenerate(ucl_open_coen_bbox_wheel.task.UclOpenCoenBboxWheelTaskLogic, SCHEMA_ROOT / "ucl_open_coen_bbox_wheel_task.json")
 
 
