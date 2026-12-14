@@ -16,6 +16,13 @@ Bonsai.exe.WebView2
 *.editor
 local
 .venv
+# Everything Setup and rig-control make in .bonsai (packages, Bonsai, the built Extensions.dll and the agent's
+# Extensions.sources.json beside it), as the dome tasks: only the four set-up files are kept
+.bonsai/**
+!.bonsai/Bonsai.config
+!.bonsai/NuGet.config
+!.bonsai/Setup.cmd
+!.bonsai/Setup.ps1
 
 # Byte-compiled / optimized / DLL files
 __pycache__/

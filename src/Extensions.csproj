@@ -1,10 +1,11 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
-  <!-- The task model's generated classes (Extensions\UclOpenCoenBboxWheelTask.Generated.cs, from `uv run regenerate-schemas`), and no
-       other C#. lib-coen-rigs' check-workflow.ps1 builds it and loads its Extensions.dll, YamlDotNet.dll and Newtonsoft.Json.dll from the build output. -->
+  <!-- The task model's generated classes (TaskLogic\UclOpenCoenBboxWheelTask.Generated.cs, from `uv run regenerate-schemas`), and no
+       other C#. .bonsai\Setup.ps1 builds it once into .bonsai\Extensions\Extensions.dll, which Bonsai loads at start; lib-coen-rigs'
+       check-workflow.ps1 builds it and loads its Extensions.dll, YamlDotNet.dll and Newtonsoft.Json.dll from the build output. -->
   <PropertyGroup>
     <TargetFramework>net472</TargetFramework>
-    <!-- Bonsai compiles src\Extensions itself with the .NET Framework's csc, which is C# 5. -->
+    <!-- C# 5, as the lab's workflow check compiles it. -->
     <LangVersion>5</LangVersion>
   </PropertyGroup>
 
