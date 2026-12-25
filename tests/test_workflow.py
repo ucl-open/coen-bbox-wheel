@@ -50,14 +50,14 @@ def test_no_spout_step_size_and_no_background_noise():
 
 def test_the_records_are_experiment_records_and_write_what_the_logging_group_wrote():
     # The box as the domes. The hand-built Logging group (LogControlEvents, RecordHarpDevices,
-    # ExperimentManifest) is lib's ExperimentRecords, and nothing written changed: the manifest's IngestScript and
+    # ExperimentManifest) is lib's ExperimentRecords, and nothing written changed: the manifest's IngestScripts and
     # ExpectedFiles are the group's, no trial columns file (the box has no trial log; the group set none), the same
     # devices, and no reward (the box has no valves). The manifest has no run input now, as the domes': completed comes
     # from TaskLogic's Finished, and run.items is null (the frame count is the camera CSV's rows).
     assert lint.experiment_records_problems(WORKFLOW) == [] and lint.reward_problems(WORKFLOW) == []
     records = next(n for n in lint.ET.fromstring(TEXT.encode("utf-8")).iter(lint.W + "Expression") if n.get("Path") == lint.EXPERIMENT_RECORDS)
     props = {c.tag.split("}")[-1]: (c.text or "") for c in records if c.tag != lint.W + "Description"}
-    assert props == {"IngestScript": "", "TrialColumns": "",  # IngestScript blank: none exists (181b662). ConfigRoot is ReadLabRig's (lib PR #3)
+    assert props == {"IngestScripts": "", "TrialColumns": "",  # IngestScripts blank: none exists (181b662). ConfigRoot is ReadLabRig's (lib PR #3)
                      "ExpectedFiles": "auto;harp;Settings/Settings_Rig_;Settings/Settings_Task_;Settings/Settings_Experiment_;WorkflowData/WorkflowData_Events_"}
     assert "<Name>RewardRequests</Name>" not in TEXT and lint.REWARD_VALVE not in TEXT and lint.TASK_LOGS not in TEXT
     assert TEXT.count("orcl:ReportPhase") == 1 and "<orcl:Phase>Finished</orcl:Phase>" in TEXT
