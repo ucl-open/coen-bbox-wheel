@@ -117,7 +117,7 @@ While it runs, the workflow streams over ZeroMQ for app-rig-control's window: da
 
 A device's rate, and a camera's frame size, can be changed in `rig.yml` under the device's `liveView:` (`rate`, `width`, `height`, or `enabled: false`); left out, a device takes the defaults. `--property:ConfigRoot` reaches `ReadLabRig` alone, which publishes it to the camera's video writer, `ExperimentRecords` (`RecordHarpDevices`) and `LiveView` (`StreamDevices` reads ReadLabRig's root when the workflow is built); `ExperimentManifest` records `rig.yml` under it and every file it names (`{RigFiles}`).
 
-Viewing never reaches the recording: a subscriber that is slow or joins late loses its own messages (the header's `index` shows the gap), and with none connected the messages are dropped. Another workflow already streaming on these ports stops this one at Start (`AddressAlreadyInUseException`); Stop and Start again in the same window is fine (tested with Start 0.7 s after Stop): the new run's messages carry its own session key, and each stream's `index` starts again at 0. app-rig-control shows the stream.
+Viewing never reaches the recording: a subscriber that is slow or joins late loses its own messages (the header's `index` shows the gap), and with none connected the messages are dropped. Another workflow already streaming on these ports stops this one at Start (`AddressAlreadyInUseException`); Stop and Start again in the same window is fine (tested with Start 0.7 s after Stop): the new run's messages carry its own experiment key, and each stream's `index` starts again at 0. app-rig-control shows the stream.
 
 ## Checks
 
